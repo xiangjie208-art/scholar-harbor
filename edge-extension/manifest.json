@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Scholar Harbor ACS Downloader",
+  "version": "1.2.0",
+  "description": "Makes authorized ACS PDF responses download before Edge's PDF viewer opens.",
+  "permissions": [
+    "downloads",
+    "tabs",
+    "declarativeNetRequestWithHostAccess",
+    "declarativeNetRequestFeedback"
+  ],
+  "host_permissions": ["https://pubs.acs.org/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "acs_pdf_downloads",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "action": {
+    "default_title": "Scholar Harbor ACS Downloader"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

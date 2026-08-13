@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholar-harbor"
+version = "0.1.0a0"
+description = "Local literature discovery, campus-access download, and Zotero ingestion assistant"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4>=4.12,<5",
+  "fastapi>=0.115,<1",
+  "httpx>=0.28,<1",
+  "playwright>=1.49,<2",
+  "pydantic>=2.10,<3",
+  "pypdf>=5.1,<6",
+  "python-dotenv>=1.0,<2",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "pytest-asyncio>=0.25,<1", "respx>=0.22,<1"]
+
+[project.scripts]
+scholar-harbor-api = "scholar_harbor.main:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend_tests"]
+asyncio_mode = "auto"
